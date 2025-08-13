@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>حاسبة GPA</title>
+<style>
+body {
+  font-family: Arial;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.card {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 200px;
+}
+
+.card input, .card select {
+  width: 100%;
+  margin: 5px 0;
+  padding: 5px;
+}
+button {
+  padding: 10px;
+  margin-top: 20px;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+}
+
+#addBtn {
+  background-color: green;
+}
+#calcBtn {
+  background-color: blue;
+}
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h1>حاسبة GPA</h1>
+
+<div class="cards" id="cards">
+  <!-- كارت مادة افتراضي -->
+  <div class="card">
+    <input type="text" placeholder="اسم المادة" class="course">
+    <input type="number" placeholder="عدد الساعات" class="hours" min="0">
+    <select class="grade">
+      <option value="4">A</option>
+      <option value="3">B</option>
+      <option value="2">C</option>
+      <option value="1">D</option>
+      <option value="0">F</option>
+    </select>
+  </div>
+</div>
+<button id="addBtn" onclick="addCard()">إضافة مادة</button>
+<button id="calcBtn" onclick="calculateGPA()">احسب GPA</button>
+
+<div id="result">المعدل التراكمي (GPA): 0.00</div>
+
+<script>
+function addCard() {
+  var container = document.getElementById("cards");
+  var card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <input type="text" placeholder="اسم المادة" class="course">
+    <input type="number" placeholder="عدد الساعات" class="hours" min="0">
+    <select class="grade">
+      <option value="4">A</option>
+      <option value="3">B</option>
+      <option value="2">C</option>
+      <option value="1">D</option>
+      <option value="0">F</option>
+    </select>
+  `;
+  container.appendChild(card);
+}
+function calculateGPA() {
+  var cards = document.querySelectorAll(".card");
+  var totalPoints = 0;
+  var totalHours = 0;
+  
+  cards.forEach(function(card){
+    var hours = parseFloat(card.querySelector(".hours").value) || 0;
+    var grade = parseFloat(card.querySelector(".grade").value) || 0;
+    totalPoints += hours * grade;
+    totalHours += hours;
+  });
+  var gpa = totalHours ? (totalPoints / totalHours).toFixed(2) : 0;
+  var resultEl = document.getElementById("result");
+  resultEl.innerText = "المعدل التراكمي (GPA): " + gpa;
+
+  if(gpa >= 3 && gpa <= 4){
+    resultEl.style.color = "blue";
+  } else if(gpa >= 2 && gpa < 3){
+    resultEl.style.color = "green";
+  } else if(gpa >= 1 && gpa < 2){
+    resultEl.style.color = "red";
+  } else {
+    resultEl.style.color = "gray";
+  }
+}
+</script>
+</body>
+</html>
